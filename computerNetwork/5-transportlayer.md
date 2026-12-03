@@ -1,8 +1,8 @@
-# **TRANSPORT LAYER**
+﻿# **TRANSPORT LAYER**
 
 * **PORT NUMBER**
 
-    - Special codes that help devices know which specific application or service to send data to . It is a 16 bit number hence 2^16=65,535 possible numbers
+    - 16-bit numbers (0–65,535) used by transport protocols to identify application endpoints on a host.
     
     - commonly used ports
         1. 20 and 21 : file transfer protocol (FTP) for tranfering files b/w client and server
@@ -15,16 +15,15 @@
         8. 500 : Internet security association and key managemnet protocol (ISAKMP)
         9. 587 : Modern secure smtp that uses encrption
 
-    - 0-1023 post number are reserved
-    - 1024-4915 are also reserved for some apllications 
+    - 0–1023 are well-known ports; 1024–49151 are registered ports; 49152–65535 are dynamic/private ports.
 
 ## **UDP (user datagram protocol)**
-> fundamental protocol that operates at layer 4 of osi model on top of ip layer 
-* STATELESS PROTOCOL  - meaning it doesnt maintain a connection between sender and reciever, each packet(datagram) is send independently 
-* NO PRIOR COMMINCATION REQUIRED - Allows faster transmission compared to tcp
+> A transport-layer protocol that sends datagrams without establishing a connection.
+* CONNECTIONLESS - UDP does not establish or maintain a connection; each datagram is handled independently.
+* NO HANDSHAKE REQUIRED - avoids connection setup, which can reduce delay
 * SIMPLE AND MINIMAL HEADER- (8 BYTES)
 
-* ADDRESSING WITH PORTS - each app on host can be uniquelly identified by its port number, facilitating communication b/w multiple apps 
+* ADDRESSING WITH PORTS - ports help deliver data to the correct application on a host
 
       - Multiplexing- multiple data streams from different app are combined into one stream to send over a network
       - Deultiplexing - combined stream is then split back into original data streams at recieving end , directing the data into appropriate app based on ports
@@ -43,7 +42,7 @@
 * UDP DATAGRAM ANATOMY 
     1. source port and destination port 
     2. length(16 bits)- specifies total length of udp datagram 
-    3. checksum(16 bits)-uses for err checking of header and data 
+    3. Checksum (16 bits) - detects corruption in the UDP header and data
     4. datasection 
 
 * UDP PROS 
@@ -61,9 +60,9 @@
 
 
 ## **TCP (transmission control protocol)**
-- RELIABLE - ensures data is delivered accurately in correct order. uses checksum for err detection and mechanism for retransmission 
-- CONNECTION ORIENTED - maintains the state of connection , allowing for consitent and reliable communictaion 
-- POST BASED COMMUNICATION - uses ports to identify different apps on same host , enabling concurrent conections 
+- RELIABLE, ORDERED BYTE STREAM - TCP uses acknowledgments and retransmission to provide ordered delivery while a connection is available; delivery is not guaranteed if the connection fails.
+- CONNECTION ORIENTED - establishes a connection and maintains state between the endpoints.
+- PORT BASED COMMUNICATION - uses ports to identify application endpoints on a host.
 
 - connection is identified by 4 properties ( sourceip , sourceport, destinationip , destinationport )
 
@@ -75,7 +74,7 @@
 
 
 ### ERROR HANDLING 
-    > if a segment is lost , the reciever will not acknowledge it , prompting the sender to retransmit the data 
+    > TCP detects missing data through acknowledgments and timers, then retransmits as needed.
 
 * **TIMEOUTS**
     > if awknowledgemnet is not recived within certain time frame , the sender retransmits
@@ -148,7 +147,7 @@
 
                * Once we reach the ssthresh, we switch to a linear growth phase. In this phase, we increase the congestion window size by 1 segment for each round-trip time (RTT) until we detect packet loss. This helps to avoid overwhelming the network and causing congestion.
     
-    * CONGESTION NOTIFICATION - TCP uses packet loss as a signal of congestion. ECN (Explicit Congestion Notification) is an extension to TCP that allows routers to mark packets instead of dropping them when they experience congestion. This way, the sender can reduce its sending rate without waiting for packet loss to occur.
+    * CONGESTION NOTIFICATION - Packet loss can signal congestion. With ECN support, network devices can mark packets instead of dropping them, allowing endpoints to respond to congestion.
 
     * CONGESTION DETECTION - detected through packet loss . ACTIONS TAKEN:
           - reduce ssthresh and set it to half of curret flight size(no. of unawk packets)
@@ -157,19 +156,19 @@
          ![alt text](assets/image-15.png)
 
     * TCP PROS
-        1. gauranteed delivery of data
+        1. reliable, ordered delivery while the connection remains available
         2. connection is established before data transfer begins
         3. flow control and congestion control mechanisms to ensure efficient data transfer
-        4. ordered packet delivery 
-        5. security 
+        4. ordered delivery of bytes to the receiving application
+        5. no encryption by default; security is usually provided by protocols such as TLS
     * TCP CONS
 
         1. larger header size (20-60 bytes) compared to UDP (8 bytes)
         2. latency due to connection establishment and error handling mechanisms
         3. stateful protocol requires more resources to maintain connection state
-        4. head of line blocking - if a packet is lost , all subsequent packets must wait for retransmission of lost packet before they can be processed , leading to delays in data delivery
+        4. head-of-line blocking - later bytes on the same TCP connection wait for missing bytes to be retransmitted
         5. complex - managing connection states, flow control, and congestion control adds complexity to the protocol implementation
 
     * ADDRESSING TCP LIMITATIONS 
         1. head of line blocking - in protocols like QUIC , this problem is addressed by alowing multiple streams within a single connection, each stream independently retransmiting lost packets without blocking other streams. This allows for more efficient data transfer and reduces latency in case of packet loss.
-        2. single connection limitation - using tcp for multiple connections can lead to inefficiencies , if one packed lost , all streams r delayed . CONNECTION POOLING is a technique used to manage multiple connections efficiently. 
+        2. Multiple TCP connections can add overhead; connection pooling reuses open connections to reduce setup costs.

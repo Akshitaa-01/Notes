@@ -1,30 +1,28 @@
-# NETWORK LAYER AND IP ADDRESSING
+﻿# NETWORK LAYER AND IP ADDRESSING
 
-## **IP ADDRESSING** - A numerical label assigned to each device connected to a computer network .
+## **IP ADDRESSING** - IP addressing assigns logical addresses to network interfaces so packets can be delivered across networks.
 
-    -> it has two parts 
+    -> an IP address has a network prefix and a host/interface portion, as determined by its prefix length
 
     * network position - identifies the network to which the device belongs
 
     * host position - identifies the device on that network
 
-    ->IPv4 four numbers separated by dot
+    ->IPv4 is a 32-bit address, usually written as four decimal numbers separated by dots
 
-    ->IPv6 eight numbers separated by colon   
+    ->IPv6 is a 128-bit address, usually written as groups of hexadecimal digits separated by colons
 
-    -> 2 kinds of ip address - public( unique to every device - router has a ip address and our local devices talk to internet through this ) and private(local network assigned by router - only exist in LAN NOT VISIBLE OUTSIDE )
+    -> Public addresses are globally routable; private addresses are used within private networks and are not routed on the public Internet
 
     ->loopback address - local host address used for testing and troubleshooting
 
     ->Dynamic IP address - assigned automatically by a DHCP server and can change over time (usually used for home networks)
 
-    ->Static IP address - manually assigned(PERMANENTYLY RESERVED)and remains constant (used for servers and devices that require a fixed address)
+    ->Static IP address - configured to remain fixed, either manually or through a DHCP reservation
 
-## SUBNETTING - A technique used to divide a larger network into smaller subnetworks (subnets) to improve network performance and security.
+## SUBNETTING - Dividing an IP network into smaller networks by using different prefix lengths.
 
-    ->every subnet hhas two things-
-    * subnet mask - determines whther any given IP address belongs to the same subnet or not
-    * network address - identifies the subnet to which a device belongs
+    ->A subnet mask or prefix length identifies the network portion of an IPv4 address; the network address identifies the subnet.
 
     ->two types of subnetting - classful and classless
     * **Classful** - divides IP address into fixed classes (A, B, C, D, E) based on the first few bits of the address. Each class has a predefined range of addresses and a default subnet mask.
@@ -40,7 +38,7 @@
     
     * **Classless** (CLASSLESS INTER-DOMAIN ROUTING) - allows for more flexible allocation of IP addresses by using variable-length subnet masks (VLSM). This means that subnets can be created with different sizes, allowing for more efficient use of IP address space.
      
-    ->PREFIX LENGTH - number of bits used for the network portion of the address. It is represented as a number after a slash (/) in CIDR notation. For example, /24 means that the first 24 bits are used for the network portion, leaving 8 bits for the host portion. 
+    ->PREFIX LENGTH - number of leading bits used for the network portion. In CIDR notation, /24 means 24 network bits and 8 remaining bits in an IPv4 address.
     /1 - 128 ,
     /2 - 192 ,
     /3 - 224 ,
@@ -58,7 +56,7 @@ it contains the following fields -
 
     1. Version - indicates the version of IP being used (IPv4 or IPv6)
     2. Header Length - specifies the length of the IP header in 32-bit words
-    3. Type of Service - indicates the priority and quality of service for the packet
+    3. Differentiated Services (DS) - carries traffic-class and congestion-notification information
     4. Total Length - specifies the total length of the IP packet, including header and data
     5. Identification - a unique identifier for the packet, used for fragmentation and reassembly
     6. Flags - control flags that indicate whether the packet can be fragmented or not
@@ -68,7 +66,7 @@ it contains the following fields -
     10. Header Checksum - a checksum value used to verify the integrity of the IP header
     11. Source Address - the IP address of the sender
     12. Destination Address - the IP address of the intended recipient
-    13. Explicity Congestion Notification (ECN) - indicates whether the packet is experiencing congestion in the network
+    13. ECN - the Explicit Congestion Notification bits, carried in the DS field, can signal congestion without dropping the packet
 
   ![alt text](assets/image-1.png)
   ![alt text](assets/image-2.png)
@@ -76,13 +74,13 @@ it contains the following fields -
 
 ## **NAT** (Network Address Translation)  
 
-Allows multiple devices on a private network to share a single public IP address when accessing the internet. 
+Translates IP addresses (and often transport ports) as packets pass between networks. Home routers commonly let multiple private hosts share one public IPv4 address using PAT.
 
 TYPES OF NAT
 
-    1. Static NAT - one to one mapping between a private IP address and a public IP address. it is used when a specific device on the private network needs to be accessible from the internet using a fixed public IP address.
-    2. Dynamic NAT - many to many mapping where the router dynamically assigns a public IP address from a pool of available addresses to a private IP address when the device initiates a connection to the internet. 
-    3. PAT (Port Address Translation) - also known as "NAT overload," allows multiple devices on a private network to share a single public IP address by using different port numbers for each connection. This is the most common form of NAT used in home networks.
+    1. Static NAT - a fixed one-to-one mapping between a private address and a public address.
+    2. Dynamic NAT - temporarily maps private addresses to public addresses from a configured pool.
+    3. PAT (Port Address Translation) - maps multiple private connections to one public address by using different transport port numbers; common in home routers.
 
 USE 
 1. multiple devices can share aa single public ip address
@@ -93,14 +91,14 @@ USE
 
 1. 
 ![alt text](assets/image-3.png) 
-* ARP REQUEST -> host A wants to send a packet and needs to know the mac address of B, so it send a ARP req :"who has ip address 192.186.1.2?" , this req is broadcasted to all devices in lan 
-* ARP REPLY -> B responds with its mac address , switch recieves the reply and maps B ip and mac address tto its ports
-* FRAME TRANSMISSION -> A knows B mac addres and it sends pakcet encapsulated in a frame addressed to b mac adress and switch forward frame directly to B 
+* ARP REQUEST -> Host A broadcasts a request asking which device has B's local IPv4 address.
+* ARP REPLY -> B replies with its MAC address. The switch learns the source MAC address and the port it arrived on.
+* FRAME TRANSMISSION -> A sends the packet inside a frame addressed to B's MAC address, and the switch forwards it to B's port.
 
 2. 
 ![alt text](assets/image-4.png)
 * DETERMING THE GATEWAY 
-* ARP REQUEST FOR GATEWAY -> A sends a req for mac address of 192.168.1.0 . router R responds with its mac address.
+* ARP REQUEST FOR GATEWAY -> A broadcasts an ARP request for the router's local interface address. The router replies with its MAC address.
 * FRAME TRANSMISSION TO GATEWAY -> A sends pakcet encapsulated in a frame addressed to router mac address.
 * ROUTER PROCESSING -> router recieves the fram checks its destination ip and forwards to appropriate network . router sends arp req to find c mac address , c responds and router forwards the pakcet 
 
@@ -115,17 +113,17 @@ USE
 
 ## **ICMP** (INTERNET CONTROL MESSAGE PROTOCOL)
 
-IT OPERATES ON TOP OF IP AND IS USED TO SEND INFO MSG B/W NETWORK DEVICES 
+ICMP is carried within IP and reports network conditions, errors, and diagnostic information.
 * its crucial for troubleshooting network problems 
 * sends multiple request according to the situation 
 
 * ICMP MESSAGES
 
-1. Echo req and reply used by ping utility to check reachability of host 
-2. informs if destination or post is unreachable 
-3. indicates if the packet is too large and fragmentation needed 
-4. notifies when packets ttl has expired 
-5. router telling a device to use a better route 
+1. Echo request and reply, used by ping to check whether a host responds
+2. Reports that a destination or service is unreachable
+3. Reports that a packet is too large to forward
+4. Reports that a packet's TTL has expired
+5. Can redirect a host to a better next hop
 
 
 * ICMP LIMITATIONS

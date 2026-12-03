@@ -1,21 +1,21 @@
-#  Network Fundamentals
+﻿#  Network Fundamentals
 ## Internet
-> It is a network of networks that connect any pans, lans, wans, mans.
+> The Internet is a global network of interconnected networks, including private, local, and wide-area networks.
 
-- ***PAN*** -> Personal Area Networks: it consists of network around mainly one person 
-- ***LAN*** -> Local Area Networks: it consists of network around a small geographical area like a building or a campus.
-- ***WAN*** -> Wide Area Networks: it consists of network around a large geographical area like a city
-- ***MAN*** -> Metropolitan Area Networks: it consists of network around a metropolitan area like a city or town.
+- ***PAN*** -> Personal Area Network: connects devices around one person, such as a phone and earbuds.
+- ***LAN*** -> Local Area Network: connects devices in a limited area, such as a home, building, or campus.
+- ***MAN*** -> Metropolitan Area Network: connects networks across a city or metropolitan area.
+- ***WAN*** -> Wide Area Network: connects networks across large geographic areas, often across countries or continents.
 
-**Internet is physical , it consist of cables , hardwares , servers**
+**The Internet relies on physical infrastructure such as cables, routers, and servers.**
 
 ## WWW 
-> Its the system that runs on internet and allows us to access information through web pages.
+> The World Wide Web (WWW) is a system of linked resources that we access over the Internet, usually through a web browser.
 
-Consits of - html , http , url .
+It uses technologies such as HTTP, URLs, and HTML.
 
 ## Client Server Model
 ### Server
-> It is the computer that listens to the requests from the client and responds to them.
+> A server is a computer or program that receives requests from clients and provides responses or services.
 
 
