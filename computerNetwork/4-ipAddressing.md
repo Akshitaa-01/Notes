@@ -25,19 +25,25 @@
     ->A subnet mask or prefix length identifies the network portion of an IPv4 address; the network address identifies the subnet.
 
     ->two types of subnetting - classful and classless
-    * **Classful** - divides IP address into fixed classes (A, B, C, D, E) based on the first few bits of the address. Each class has a predefined range of addresses and a default subnet mask.
-        1. Class A - addresses from 1.0.0.0 to 126.255.255.255
+
+   * **Classful** - divides IP address into fixed classes (A, B, C, D, E) based on the first few bits of the address. Each class has a predefined range of addresses and a default subnet mask.
+
+         Class A - addresses from 1.0.0.0 to 126.255.255.255
 
             -> default subnet mask - 255.0.0.0(possible to have 16 million hosts on a single network) - network address is 1st octet and host address is 2nd,3rd,4th octet 
-        2. Class B - addresses from 128.0.0.0 to 191.255.255.255
+
+         Class B - addresses from 128.0.0.0 to 191.255.255.255
 
             -> default subnet mask - 255.255.0.0(possible to have 65,000 hosts on a single network) - network address is 1st and 2nd octet and host address is 3rd and 4th octet
-        3. Class C - addresses from 192.0.0.0 to 223.255.255.255
+
+         Class C - addresses from 192.0.0.0 to 223.255.255.255
 
             -> default subnet mask - 255.255.255.0(possible to have 254 hosts on a single network) - network address is 1st,2nd and 3rd octet and host address is 4th octet
-    
+        
+
     * **Classless** (CLASSLESS INTER-DOMAIN ROUTING) - allows for more flexible allocation of IP addresses by using variable-length subnet masks (VLSM). This means that subnets can be created with different sizes, allowing for more efficient use of IP address space.
      
+
     ->PREFIX LENGTH - number of leading bits used for the network portion. In CIDR notation, /24 means 24 network bits and 8 remaining bits in an IPv4 address.
     /1 - 128 ,
     /2 - 192 ,
@@ -128,12 +134,12 @@ ICMP is carried within IP and reports network conditions, errors, and diagnostic
 
 * ICMP LIMITATIONS
 
-->>some firewalls block icmp msgs for security reasons , such as preventing ping floods or other type of attacks 
+    ->>some firewalls block icmp msgs for security reasons , such as preventing ping floods or other type of attacks 
 
-->>blockingg the msgs can also cause issues like tcp blackhole where th connection is established but data cannot send due to blocking 
+    ->>blockingg the msgs can also cause issues like tcp blackhole where th connection is established but data cannot send due to blocking 
 
-->>icmp msgs themselves dont garuntee delivery 
+    ->>icmp msgs themselves dont garuntee delivery 
 
-* PING UTILITY -> Ping uses icmp to diagnose network issues 
-* TRACE ROUTE UTILITY -> send packet with gradually increasing ttl values . each router along the path decrements the ttl . when ttl reaches zero , the router sends back an icmp time exceeded msg 
+    * PING UTILITY -> Ping uses icmp to diagnose network issues 
+    * TRACE ROUTE UTILITY -> send packet with gradually increasing ttl values . each router along the path decrements the ttl . when ttl reaches zero , the router sends back an icmp time exceeded msg 
 

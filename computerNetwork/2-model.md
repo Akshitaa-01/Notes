@@ -1,6 +1,9 @@
 # Models
 > Network models organize communication into layers. Each layer has specific responsibilities and interacts with the layers above and below it.
 
+
+## ENCAPSULATION
+> Encapsulation is the process in which each network layer takes the data from the layer above as its payload, adds its own control information (usually a header, and sometimes a trailer), and passes it to the next lower layer. This allows each layer to provide additional functionality independently.
 ## OSI MODEL (open systems interconnection)
 > A seven-layer reference model used to describe and standardize network communication.
 - It helps explain and troubleshoot network functions layer by layer.
@@ -27,6 +30,7 @@
 3. Network layer -> Addressing and routing packets between hosts using IP.
 4. Data link layer -> Delivery of frames across a local link, often using MAC addresses.
 5. Physical layer -> Sends bits over a physical medium.
+
 ![alt text](assets/image.png)
 
 
